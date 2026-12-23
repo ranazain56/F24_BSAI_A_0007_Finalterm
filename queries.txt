@@ -1,0 +1,6 @@
+
+# Query 1: All tickets with High priority
+Ticket.objects.filter(priority='High')
+
+# Query 2: Count tickets in Network category
+Ticket.objects.filter(category__name='Network').count()

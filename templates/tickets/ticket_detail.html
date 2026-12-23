@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-dark text-white">
+        <h3>{{ ticket.title }}</h3>
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>Title:</strong> {{ ticket.title }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ ticket.description }}
+        </p>
+
+        <p>
+            <strong>Priority:</strong> {{ ticket.priority }}
+        </p>
+
+        <p>
+            <strong>Category:</strong> {{ ticket.category.name }}
+        </p>
+
+        <p>
+            <strong>Reporter:</strong>
+            {{ ticket.reporter.username }}
+        </p>
+
+        <p>
+            <strong>Created Date:</strong>
+            {{ ticket.created_at|date:"d M Y" }}
+        </p>
+
+        {% if ticket.reporter == request.user %}
+
+            <a href="{% url 'ticket_update' ticket.pk %}"
+               class="btn btn-warning">
+                Edit Ticket
+            </a>
+
+        {% endif %}
+
+        <a href="{% url 'ticket_list' %}"
+           class="btn btn-secondary">
+            Back to Tickets
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

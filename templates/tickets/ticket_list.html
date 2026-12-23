@@ -1,0 +1,49 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">CampusFix - All Tickets</h2>
+
+{% for ticket in tickets %}
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+
+        <h4>
+            <a href="{% url 'ticket_detail' ticket.pk %}"
+               class="text-decoration-none">
+                {{ ticket.title }}
+            </a>
+        </h4>
+
+        <p>
+            <strong>Priority:</strong>
+            {{ ticket.priority }}
+        </p>
+
+        <p>
+            <strong>Category:</strong>
+            {{ ticket.category.name }}
+        </p>
+
+        <p>
+            <strong>Reporter:</strong>
+            {{ ticket.reporter.username }}
+        </p>
+
+        <p>
+            <strong>Created:</strong>
+            {{ ticket.created_at|date:"d M Y" }}
+        </p>
+
+    </div>
+</div>
+
+{% empty %}
+
+<p class="alert alert-info">No tickets yet.</p>
+
+{% endfor %}
+
+{% endblock %}
